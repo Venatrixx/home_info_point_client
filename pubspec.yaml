@@ -1,14 +1,14 @@
 name: home_info_point_client
-description: A starting point for Dart libraries or applications.
+description: Dart client for fetching and interpreting data from the Home.InfoPoint web service.
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+repository: https://github.com/Venatrixx/home_info_point_client
 
 environment:
   sdk: ^3.14.3
 
-# Add regular dependencies here.
 dependencies:
-  # path: ^1.9.0
+  html: ^0.15.8
+  http: ^1.7.0
 
 dev_dependencies:
   lints: ^6.0.0
