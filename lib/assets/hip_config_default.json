@@ -1,0 +1,378 @@
+{
+    "version": 0,
+    "domain": "homeinfopoint.de",
+    "root": {
+        "name": "homeInfoPoint",
+        "selectors": {
+            "css": "div.pupilinfo"
+        },
+        "returnStruct": {
+            "type": "Object"
+        },
+        "rules": [
+            {
+                "name": "subjects",
+                "selectors": {
+                    "css": "h3"
+                },
+                "textContains": " - ",
+                "returnStruct": {
+                    "type": "List"
+                },
+                "rules": [
+                    {
+                        "name": "title",
+                        "returnStruct": {
+                            "type": "String"
+                        }
+                    },
+                    {
+                        "name": "abbreviation",
+                        "selectors": {
+                            "css": "a"
+                        },
+                        "returnStruct": {
+                            "type": "String"
+                        }
+                    },
+                    {
+                        "name": "grades",
+                        "scope": "nextSibling",
+                        "selectors": {
+                            "css": "tbody > tr:not(:first-child)"
+                        },
+                        "returnStruct": {
+                            "type": "List"
+                        },
+                        "rules": [
+                            {
+                                "name": "date",
+                                "selectors": {
+                                    "css": "td:nth-child(1)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "grade",
+                                "selectors": {
+                                    "css": "td:nth-child(2)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "comment",
+                                "selectors": {
+                                    "css": "td:nth-child(3)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "weighting",
+                                "selectors": {
+                                    "css": "td:nth-child(4)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "semester",
+                                "selectors": {
+                                    "css": "td:nth-child(5)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "absenceDays",
+                "selectors": {
+                    "css": "h3"
+                },
+                "textContains": "Fehltage",
+                "returnStruct": {
+                    "type": "List"
+                },
+                "rules": [
+                    {
+                        "name": "entries",
+                        "scope": "nextSibling",
+                        "selectors": {
+                            "css": "tbody > tr:not(:first-child)"
+                        },
+                        "returnStruct": {
+                            "type": "List"
+                        },
+                        "rules": [
+                            {
+                                "name": "date",
+                                "selectors": {
+                                    "css": "td:nth-child(1)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "excused",
+                                "selectors": {
+                                    "css": "td:nth-child(2)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "semester",
+                                "selectors": {
+                                    "css": "td:nth-child(3)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "absenceLessons",
+                "selectors": {
+                    "css": "h3"
+                },
+                "textContains": "Fehlstunden",
+                "returnStruct": {
+                    "type": "List"
+                },
+                "rules": [
+                    {
+                        "name": "entries",
+                        "scope": "nextSibling",
+                        "selectors": {
+                            "css": "tbody > tr:not(:first-child)"
+                        },
+                        "returnStruct": {
+                            "type": "List"
+                        },
+                        "rules": [
+                            {
+                                "name": "date",
+                                "selectors": {
+                                    "css": "td:nth-child(1)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "subject",
+                                "selectors": {
+                                    "css": "td:nth-child(2)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "duration",
+                                "selectors": {
+                                    "css": "td:nth-child(3)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "excused",
+                                "selectors": {
+                                    "css": "td:nth-child(4)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "semester",
+                                "selectors": {
+                                    "css": "td:nth-child(5)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "absenceSummary",
+                "selectors": {
+                    "css": "table.t02"
+                },
+                "textContains": "Unentschuldigte Fehlstunden",
+                "returnStruct": {
+                    "type": "List"
+                },
+                "rules": [
+                    {
+                        "name": "entries",
+                        "selectors": {
+                            "css": "tbody > tr"
+                        },
+                        "returnStruct": {
+                            "type": "List"
+                        },
+                        "rules": [
+                            {
+                                "name": "label",
+                                "selectors": {
+                                    "css": "td:nth-child(1)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "value",
+                                "selectors": {
+                                    "css": "td:nth-child(2)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "remarks",
+                "selectors": {
+                    "css": "table.t02"
+                },
+                "textContains": "Typ",
+                "returnStruct": {
+                    "type": "List"
+                },
+                "rules": [
+                    {
+                        "name": "entries",
+                        "selectors": {
+                            "css": "tbody > tr:not(:first-child)"
+                        },
+                        "returnStruct": {
+                            "type": "List"
+                        },
+                        "rules": [
+                            {
+                                "name": "date",
+                                "selectors": {
+                                    "css": "td:nth-child(1)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "type",
+                                "selectors": {
+                                    "css": "td:nth-child(2)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "lesson",
+                                "selectors": {
+                                    "css": "td:nth-child(3)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "subject",
+                                "selectors": {
+                                    "css": "td:nth-child(4)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "comment",
+                                "selectors": {
+                                    "css": "td:nth-child(5)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "name": "homework",
+                "selectors": {
+                    "css": "table.t02"
+                },
+                "textContains": "Hausaufgaben",
+                "returnStruct": {
+                    "type": "List"
+                },
+                "rules": [
+                    {
+                        "name": "entries",
+                        "selectors": {
+                            "css": "tbody > tr:not(:first-child)"
+                        },
+                        "returnStruct": {
+                            "type": "List"
+                        },
+                        "rules": [
+                            {
+                                "name": "date",
+                                "selectors": {
+                                    "css": "td:nth-child(1)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "subject",
+                                "selectors": {
+                                    "css": "td:nth-child(2)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "name": "description",
+                                "selectors": {
+                                    "css": "td:nth-child(3)"
+                                },
+                                "returnStruct": {
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}
